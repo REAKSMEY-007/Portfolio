@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Duong Reaksmey | IT & Full-Stack Web Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Duong Reaksmey, an IT and full-stack web developer and multimedia designer studying Management Information Systems at SETEC Institute."
+    />
+    <meta name="author" content="Duong Reaksmey" />
+    <meta name="theme-color" content="#4f46e5" />
+
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Duong Reaksmey | IT & Full-Stack Web Developer"
+    />
+    <meta
+      property="og:description"
+      content="Full-stack web development, multimedia design, and IT systems projects by Duong Reaksmey."
+    />
+    <meta property="og:image" content="./projects/project-1.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Duong Reaksmey | IT & Full-Stack Web Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Full-stack web development, multimedia design, and IT systems projects by Duong Reaksmey."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("portfolio-theme");
+          var theme =
+            stored === "light" || stored === "dark" ? stored : "dark";
+          var isDark = theme === "dark";
+          document.documentElement.classList.toggle("dark", isDark);
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = theme;
+          document.documentElement.style.backgroundColor = isDark
+            ? "#050816"
+            : "#f8fafc";
+        } catch (error) {
+          document.documentElement.classList.add("dark");
+          document.documentElement.setAttribute("data-theme", "dark");
+          document.documentElement.style.colorScheme = "dark";
+          document.documentElement.style.backgroundColor = "#050816";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
