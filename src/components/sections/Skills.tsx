@@ -91,8 +91,8 @@ const SKILL_TONES: Record<
 };
 
 const BENTO_SPANS: Record<string, string> = {
-  "adobe-suite": "md:col-span-2 lg:col-span-2 lg:row-span-2",
-  "soft-skills": "md:col-span-2 lg:col-span-3",
+  "adobe-suite": "md:col-span-2 lg:col-span-2",
+  "soft-skills": "md:col-span-2 lg:col-span-1",
 };
 
 function LogoImage({
