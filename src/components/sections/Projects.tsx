@@ -1,5 +1,11 @@
-import { useCallback, useMemo, useState } from "react";
-import { FolderOpen, Search, X } from "lucide-react";
+import {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { ChevronLeft, ChevronRight, FolderOpen, Search, X } from "lucide-react";
 import {
   PROJECT_FILTERS,
   PROJECTS_DATA,
@@ -13,18 +19,27 @@ import ScrollReveal from "../ui/ScrollReveal";
 import SectionTitle from "../ui/SectionTitle";
 
 const CARD_DIRECTIONS = ["left", "up", "right"] as const;
+const PROJECTS_PER_PAGE = 8;
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState<ProjectFilter>("All");
   const [query, setQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const deferredQuery = useDeferredValue(query);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeCategory, query]);
 
   const filteredProjects = useMemo(() => {
-    const term = query.trim().toLowerCase();
+    const term = deferredQuery.trim().toLowerCase();
 
     return PROJECTS_DATA.filter((project) => {
       const matchesCategory =
-        activeCategory === "All" || project.category === activeCategory;
+        activeCategory === "All" ||
+        project.category === activeCategory ||
+        project.tags.includes(activeCategory);
 
       if (!matchesCategory) return false;
       if (!term) return true;
@@ -41,7 +56,16 @@ export default function Projects() {
 
       return haystack.includes(term);
     });
-  }, [activeCategory, query]);
+  }, [activeCategory, deferredQuery]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE),
+  );
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * PROJECTS_PER_PAGE;
+  const endIndex = Math.min(startIndex + PROJECTS_PER_PAGE, filteredProjects.length);
+  const visibleProjects = filteredProjects.slice(startIndex, endIndex);
 
   const handleOpen = useCallback((project: Project) => {
     setSelectedProject(project);
@@ -54,18 +78,19 @@ export default function Projects() {
   const resetFilters = () => {
     setActiveCategory("All");
     setQuery("");
+    setCurrentPage(1);
   };
 
   return (
     <section id="projects" className="relative z-10 bg-transparent py-24">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-7xl px-6">
         <SectionTitle {...SECTION_COPY.projects} index="01" icon={FolderOpen} />
 
         <ScrollReveal
           direction="up"
           className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
         >
-          <div className="inline-flex w-fit flex-wrap gap-1.5 rounded-2xl border border-slate-200/80 bg-white/80 p-1.5 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/60">
+          <div className="design-panel inline-flex w-fit flex-wrap gap-1.5 rounded-2xl p-1.5 backdrop-blur-xl">
             {PROJECT_FILTERS.map((category) => {
               const isActive = category === activeCategory;
 
@@ -78,8 +103,8 @@ export default function Projects() {
                   className={cn(
                     "rounded-xl px-3.5 py-2 text-xs font-semibold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 sm:text-sm",
                     isActive
-                      ? "bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-[0_0_26px_-8px_rgba(99,102,241,0.9)]"
-                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white",
+                      ? "border-2 border-ink bg-lime font-black text-ink shadow-[2px_2px_0_rgba(23,19,15,0.18)] dark:border-paper/20 dark:text-ink"
+                      : "text-slate-600 hover:bg-coral/10 hover:text-coral dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-lime",
                   )}
                 >
                   {category}
@@ -96,7 +121,7 @@ export default function Projects() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search projects..."
               aria-label="Search projects"
-              className="w-full rounded-full border border-slate-200/80 bg-white/80 py-2.5 pl-10 pr-10 text-sm text-slate-900 shadow-sm outline-none backdrop-blur transition placeholder:text-slate-400 focus:border-indigo-500/50 focus:ring-2 focus:ring-indigo-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-100 dark:placeholder:text-slate-500"
+              className="design-panel w-full rounded-full py-2.5 pl-10 pr-10 text-sm text-ink outline-none backdrop-blur transition placeholder:text-slate-400 focus:border-coral/60 dark:text-paper"
             />
             {query && (
               <button
@@ -112,31 +137,96 @@ export default function Projects() {
         </ScrollReveal>
 
         <p className="mt-4 text-xs font-medium text-slate-500 dark:text-slate-400">
-          Showing {filteredProjects.length} of {PROJECTS_DATA.length} projects
+          Showing {filteredProjects.length === 0 ? 0 : startIndex + 1}–{endIndex}{" "}
+          of {filteredProjects.length} matching projects ({PROJECTS_DATA.length}{" "}
+          total)
         </p>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project, index) => (
-            <ScrollReveal
-              key={project.id}
-              direction={CARD_DIRECTIONS[index % CARD_DIRECTIONS.length]}
-              delay={(index % 3) * 80}
-              className="h-full"
-            >
-              <ProjectCard project={project} onOpen={handleOpen} />
-            </ScrollReveal>
-          ))}
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {visibleProjects.map((project, index) =>
+            activeCategory === "All" && !query.trim() ? (
+              <ScrollReveal
+                key={`${safePage}-${project.id}`}
+                direction={CARD_DIRECTIONS[index % CARD_DIRECTIONS.length]}
+                delay={(index % 4) * 60}
+                once
+                className="h-full"
+              >
+                <ProjectCard project={project} onOpen={handleOpen} />
+              </ScrollReveal>
+            ) : (
+              <div
+                key={`${safePage}-${project.id}`}
+                className="h-full animate-fade-in"
+              >
+                <ProjectCard project={project} onOpen={handleOpen} />
+              </div>
+            ),
+          )}
         </div>
 
+        {totalPages > 1 && (
+          <nav
+            aria-label="Project pagination"
+            className="mt-10 flex flex-col items-center gap-4"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+              Page {safePage} of {totalPages}
+            </p>
+            <div className="design-panel flex flex-wrap items-center justify-center gap-2 rounded-2xl p-2 backdrop-blur-xl">
+              <button
+                type="button"
+                onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                disabled={safePage === 1}
+                className="inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-coral/10 hover:text-coral disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-lime"
+              >
+                <ChevronLeft className="h-4 w-4" />
+                Previous
+              </button>
+
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+                (page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => setCurrentPage(page)}
+                    aria-current={page === safePage ? "page" : undefined}
+                    className={cn(
+                      "inline-flex h-9 w-9 items-center justify-center rounded-xl text-xs font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral",
+                      page === safePage
+                        ? "border-2 border-ink bg-lime text-ink shadow-[2px_2px_0_rgba(23,19,15,0.18)] dark:border-paper/20"
+                        : "text-slate-600 hover:bg-coral/10 hover:text-coral dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-lime",
+                    )}
+                  >
+                    {page}
+                  </button>
+                ),
+              )}
+
+              <button
+                type="button"
+                onClick={() =>
+                  setCurrentPage((page) => Math.min(totalPages, page + 1))
+                }
+                disabled={safePage === totalPages}
+                className="inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-coral/10 hover:text-coral disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-lime"
+              >
+                Next
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </nav>
+        )}
+
         {filteredProjects.length === 0 && (
-          <div className="mt-10 rounded-3xl border border-dashed border-slate-300/70 bg-white/70 p-10 text-center backdrop-blur-xl dark:border-white/15 dark:bg-slate-950/60">
+          <div className="design-panel mt-10 rounded-[1.5rem] border-dashed p-10 text-center backdrop-blur-xl">
             <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
               No projects match your filters.
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-4 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-2 text-sm font-semibold text-white shadow-[0_0_24px_-8px_rgba(99,102,241,0.9)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+              className="mt-4 rounded-full border-2 border-ink bg-coral px-5 py-2 text-sm font-black text-ink shadow-[3px_3px_0_rgba(23,19,15,0.18)] transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral dark:border-coral/70 dark:shadow-[3px_3px_0_rgba(255,92,53,0.28)]"
             >
               Reset filters
             </button>

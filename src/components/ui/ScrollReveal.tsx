@@ -31,6 +31,12 @@ export default function ScrollReveal({
       return;
     }
 
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setIsVisible(true);
+      if (once) return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
@@ -43,7 +49,7 @@ export default function ScrollReveal({
           setIsVisible(false);
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.01, rootMargin: "0px" },
     );
 
     observer.observe(node);

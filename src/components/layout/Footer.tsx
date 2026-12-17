@@ -16,7 +16,7 @@ export default function Footer() {
     <footer className="relative z-10 border-t border-slate-200 bg-transparent dark:border-white/10">
       <div
         aria-hidden
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent"
+        className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-coral/70 to-transparent"
       />
 
       <div className="mx-auto max-w-6xl px-6 py-14">
@@ -24,16 +24,16 @@ export default function Footer() {
           <div className="space-y-3">
             <a
               href="#home"
-              className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white"
+              className="font-display text-lg font-black uppercase tracking-tight text-ink dark:text-paper"
             >
               {name}
-              <span className="text-indigo-600 dark:text-indigo-400">.</span>
+              <span className="text-coral">.</span>
             </a>
             <p className="max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {tagline}
             </p>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Built with React, TypeScript, Vite &amp; Tailwind CSS.
+              Graphic design portfolio built with React, TypeScript, Vite &amp; Tailwind CSS.
             </p>
           </div>
 
@@ -45,7 +45,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${email}`}
-                  className="inline-flex items-center gap-2 text-slate-600 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-300"
+                  className="inline-flex items-center gap-2 text-slate-600 transition hover:text-coral dark:text-slate-300 dark:hover:text-lime"
                 >
                   <Mail className="h-4 w-4" />
                   {email}
@@ -54,7 +54,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`tel:${phone.replace(/[^\d+]/g, "")}`}
-                  className="inline-flex items-center gap-2 text-slate-600 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-300"
+                  className="inline-flex items-center gap-2 text-slate-600 transition hover:text-coral dark:text-slate-300 dark:hover:text-lime"
                 >
                   <Phone className="h-4 w-4" />
                   {phone}
@@ -72,7 +72,7 @@ export default function Footer() {
               href={githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-5 py-2.5 text-sm font-semibold text-slate-700 backdrop-blur transition hover:-translate-y-0.5 hover:border-indigo-400/40 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-200 dark:hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lime/80 px-5 py-2.5 text-sm font-black text-ink shadow-[3px_3px_0_rgba(23,19,15,0.16)] backdrop-blur transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral dark:border-lime/40 dark:bg-lime/15 dark:text-lime dark:shadow-none"
             >
               <GitBranch className="h-4 w-4" />
               View GitHub
@@ -80,7 +80,7 @@ export default function Footer() {
             </a>
             <a
               href="#home"
-              className="text-sm font-medium text-slate-600 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-300"
+              className="text-sm font-medium text-slate-600 transition hover:text-coral dark:text-slate-300 dark:hover:text-lime"
             >
               Back to top
             </a>

@@ -326,7 +326,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="name"
-                      className="text-sm font-medium text-slate-200"
+                      className="text-sm font-medium text-slate-700 dark:text-slate-200"
                     >
                       Name
                     </label>
@@ -343,7 +343,7 @@ export default function Contact() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="text-sm font-medium text-slate-200"
+                      className="text-sm font-medium text-slate-700 dark:text-slate-200"
                     >
                       Email
                     </label>
@@ -362,7 +362,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="subject"
-                    className="text-sm font-medium text-slate-200"
+                    className="text-sm font-medium text-slate-700 dark:text-slate-200"
                   >
                     Subject
                   </label>
@@ -378,7 +378,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="message"
-                    className="text-sm font-medium text-slate-200"
+                    className="text-sm font-medium text-slate-700 dark:text-slate-200"
                   >
                     Message
                   </label>

@@ -5,16 +5,19 @@ import {
   ExternalLink,
   GitBranch,
   ImageOff,
+  Play,
   X,
   ZoomIn,
 } from "lucide-react";
 import type { ProjectModalProps } from "../../types/portfolio";
+import { projectThumbnail } from "../../utils/projectMedia";
 import Badge from "./Badge";
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const isPdf = project?.image.toLowerCase().endsWith(".pdf");
+  const isVideo = Boolean(project?.videoUrl);
 
   useEffect(() => {
     setImageFailed(false);
@@ -71,6 +74,21 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 Open PDF
               </a>
             </div>
+          ) : isVideo ? (
+            <>
+              <video
+                key={project.videoUrl}
+                src={project.videoUrl}
+                poster={project.image}
+                controls
+                preload="metadata"
+                className="h-full w-full bg-black object-contain"
+              />
+              <span className="pointer-events-none absolute bottom-24 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/60 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
+                <Play className="h-3.5 w-3.5 fill-current" />
+                Motion preview
+              </span>
+            </>
           ) : imageFailed ? (
             <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-slate-900 via-indigo-950/40 to-slate-900 text-slate-400">
               <ImageOff className="h-10 w-10" />
@@ -86,8 +104,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               aria-label={`View full image of ${project.title}`}
             >
               <img
-                src={project.image}
+                src={projectThumbnail(project.image)}
                 alt={`${project.title} preview`}
+                decoding="async"
                 onError={() => setImageFailed(true)}
                 className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.02]"
               />
@@ -194,20 +213,24 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </a>
             )}
             <a
-              href={project.downloadUrl ?? project.image}
+              href={project.downloadUrl ?? project.videoUrl ?? project.image}
               download
               target={project.downloadUrl ? "_blank" : undefined}
               rel={project.downloadUrl ? "noreferrer" : undefined}
               className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/85 px-5 py-2.5 text-sm font-semibold text-slate-700 backdrop-blur transition hover:border-indigo-500/30 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-200 dark:hover:text-white"
             >
               <Download className="h-4 w-4" />
-              {project.downloadUrl?.toLowerCase().endsWith(".pdf") ? "Download PDF" : "Download"}
+              {project.downloadUrl?.toLowerCase().endsWith(".pdf")
+                ? "Download PDF"
+                : project.videoUrl
+                  ? "Download video"
+                  : "Download"}
             </a>
           </div>
         </div>
       </div>
 
-      {lightboxOpen && !imageFailed && !isPdf && (
+      {lightboxOpen && !imageFailed && !isPdf && !isVideo && (
         <div
           className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/90 p-4"
           onClick={() => setLightboxOpen(false)}

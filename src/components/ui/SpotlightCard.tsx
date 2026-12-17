@@ -67,7 +67,7 @@ export default function SpotlightCard({
       onMouseLeave={handleMouseLeave}
       style={{ "--spot-rgb": glow, ...style } as CSSProperties}
       className={cn(
-        "group relative isolate overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 text-slate-700 shadow-[0_18px_50px_-28px_rgba(15,23,42,0.18)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-indigo-300/60 hover:shadow-[0_24px_70px_-28px_rgba(99,102,241,0.28)] dark:border-white/10 dark:bg-slate-950/60 dark:text-slate-200 dark:shadow-[0_18px_50px_-28px_rgba(2,6,23,0.9)] dark:hover:border-white/20 dark:hover:shadow-[0_24px_70px_-28px_rgba(99,102,241,0.7)]",
+        "group relative isolate overflow-hidden rounded-[1.5rem] border border-ink/15 bg-[#fffdf7]/90 text-slate-800 shadow-[5px_5px_0_rgba(23,19,15,0.10)] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-coral/60 hover:shadow-[7px_7px_0_rgba(255,92,53,0.28)] dark:border-white/[0.12] dark:bg-[#15110f]/80 dark:text-slate-100 dark:shadow-[5px_5px_0_rgba(0,0,0,0.55)] dark:hover:border-lime/40 dark:hover:shadow-[7px_7px_0_rgba(216,255,92,0.18)]",
         className,
       )}
     >

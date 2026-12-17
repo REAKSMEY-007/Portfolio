@@ -1,6 +1,7 @@
 import {
   BookOpen,
   Briefcase,
+  Camera,
   Cpu,
   GraduationCap,
   Heart,
@@ -9,6 +10,7 @@ import {
   MapPin,
   PlayCircle,
   Sparkles,
+  Video,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -29,6 +31,8 @@ const HOBBY_ICONS: Record<HobbyIcon, LucideIcon> = {
   sparkles: Sparkles,
   cpu: Cpu,
   play: PlayCircle,
+  camera: Camera,
+  video: Video,
 };
 
 export default function Experience() {

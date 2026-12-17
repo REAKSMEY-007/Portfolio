@@ -44,21 +44,21 @@
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem("portfolio-theme");
+          var stored = localStorage.getItem("portfolio-theme-mode");
           var theme =
-            stored === "light" || stored === "dark" ? stored : "dark";
+            stored === "light" || stored === "dark" ? stored : "light";
           var isDark = theme === "dark";
           document.documentElement.classList.toggle("dark", isDark);
           document.documentElement.setAttribute("data-theme", theme);
           document.documentElement.style.colorScheme = theme;
           document.documentElement.style.backgroundColor = isDark
-            ? "#050816"
-            : "#f8fafc";
+            ? "#0d0b0a"
+            : "#f6f0e6";
         } catch (error) {
-          document.documentElement.classList.add("dark");
-          document.documentElement.setAttribute("data-theme", "dark");
-          document.documentElement.style.colorScheme = "dark";
-          document.documentElement.style.backgroundColor = "#050816";
+          document.documentElement.classList.remove("dark");
+          document.documentElement.setAttribute("data-theme", "light");
+          document.documentElement.style.colorScheme = "light";
+          document.documentElement.style.backgroundColor = "#f6f0e6";
         }
       })();
     </script>

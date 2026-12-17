@@ -4,7 +4,13 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Arial Black", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-ink: #17130f;
+  --color-paper: #f6f0e6;
+  --color-coral: #ff5c35;
+  --color-lime: #d8ff5c;
+  --color-cobalt: #2457ff;
 }
 
 @keyframes aurora-drift {
@@ -72,6 +78,15 @@
   }
 }
 
+@keyframes tape-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @keyframes bob {
   0%,
   100% {
@@ -114,33 +129,33 @@
 @layer base {
   :root {
     color-scheme: light;
-    --page-bg: #eef2ff;
-    --page-fg: #0f172a;
-    --scrollbar-track: #e2e8f0;
-    --scrollbar-thumb: #94a3b8;
-    --scrollbar-thumb-hover: #64748b;
-    --gradient-start: #3730a3;
-    --gradient-middle: #6d28d9;
-    --gradient-end: #0e7490;
-    --vibrant-start: #4f46e5;
-    --vibrant-middle: #a21caf;
-    --vibrant-end: #0891b2;
+    --page-bg: #f6f0e6;
+    --page-fg: #17130f;
+    --scrollbar-track: #e9e0d2;
+    --scrollbar-thumb: #a89a88;
+    --scrollbar-thumb-hover: #6f6254;
+    --gradient-start: #ff5c35;
+    --gradient-middle: #2457ff;
+    --gradient-end: #d8ff5c;
+    --vibrant-start: #ff5c35;
+    --vibrant-middle: #ff4fa3;
+    --vibrant-end: #2457ff;
   }
 
   :root.dark,
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --page-bg: #050816;
-    --page-fg: #f8fafc;
-    --scrollbar-track: #020617;
-    --scrollbar-thumb: #334155;
-    --scrollbar-thumb-hover: #475569;
-    --gradient-start: #ffffff;
-    --gradient-middle: #e2e8f0;
-    --gradient-end: #c7d2fe;
-    --vibrant-start: #a5b4fc;
-    --vibrant-middle: #f0abfc;
-    --vibrant-end: #67e8f9;
+    --page-bg: #0d0b0a;
+    --page-fg: #f7f1e7;
+    --scrollbar-track: #080706;
+    --scrollbar-thumb: #3a322c;
+    --scrollbar-thumb-hover: #5a4d43;
+    --gradient-start: #ff8a65;
+    --gradient-middle: #d8ff5c;
+    --gradient-end: #84a5ff;
+    --vibrant-start: #ff8a65;
+    --vibrant-middle: #ff79bd;
+    --vibrant-end: #84a5ff;
   }
 
   html,
@@ -157,9 +172,9 @@
   html[data-theme="dark"] body,
   html.dark #root,
   html[data-theme="dark"] #root {
-    background-color: #050816;
+    background-color: #0d0b0a;
     background-image: none;
-    color: #f8fafc;
+    color: #f7f1e7;
   }
 
   html.dark main,
@@ -187,7 +202,7 @@
   }
 
   ::selection {
-    @apply bg-indigo-500/30;
+    background-color: rgba(255, 92, 53, 0.28);
   }
 
   ::-webkit-scrollbar {
@@ -245,6 +260,30 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  .design-panel {
+    border: 1.5px solid rgba(23, 19, 15, 0.16);
+    background-color: rgba(255, 253, 248, 0.86);
+    box-shadow: 5px 5px 0 rgba(23, 19, 15, 0.08);
+  }
+
+  .dark .design-panel {
+    border-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(18, 15, 13, 0.86);
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.45);
+  }
+
+  .hard-shadow {
+    box-shadow: 4px 4px 0 rgba(23, 19, 15, 0.18);
+  }
+
+  .dark .hard-shadow {
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6);
+  }
+
+  .animate-tape {
+    animation: tape-scroll 22s linear infinite;
   }
 
   .animate-aurora {
@@ -310,6 +349,7 @@
 
   .animate-aurora,
   .animate-aurora-slow,
+  .animate-tape,
   .animate-float,
   .animate-float-slow,
   .animate-slide-in,

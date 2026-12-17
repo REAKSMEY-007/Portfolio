@@ -1,9 +1,18 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 
-export type ProjectCategory = "Branding" | "Social Media" | "Print Design" | "Motion";
+export type ProjectCategory =
+  | "Branding"
+  | "Social Media"
+  | "Print Design"
+  | "Motion"
+  | "Illustrator"
+  | "InDesign"
+  | "After Effects"
+  | "SketchUp"
+  | "Animate";
 
-export type ProjectFilter = "All" | ProjectCategory;
+export type ProjectFilter = "All" | ProjectCategory | "Photoshop";
 
 export interface Project {
   id: string;
@@ -11,6 +20,7 @@ export interface Project {
   summary: string;
   description: string;
   image: string;
+  videoUrl?: string;
   category: ProjectCategory;
   tags: string[];
   year: number;
@@ -56,7 +66,7 @@ export interface Language {
   level: string;
 }
 
-export type HobbyIcon = "book" | "sparkles" | "cpu" | "play";
+export type HobbyIcon = "book" | "sparkles" | "cpu" | "play" | "camera" | "video";
 
 export interface Hobby {
   name: string;

@@ -20,19 +20,19 @@ const PILLARS = [
     label: "Brand Identity",
     icon: PenTool,
     className:
-      "border-indigo-400/30 bg-gradient-to-r from-indigo-500/20 via-cyan-500/10 to-cyan-500/15 text-indigo-700 shadow-[0_0_28px_-12px_rgba(99,102,241,0.9)] dark:text-indigo-200",
+      "border-2 border-ink bg-lime/80 text-ink shadow-[3px_3px_0_rgba(23,19,15,0.16)] dark:border-paper/30 dark:text-ink",
   },
   {
     label: "Social Media Design",
     icon: Palette,
     className:
-      "border-fuchsia-400/30 bg-gradient-to-r from-fuchsia-500/20 via-rose-500/10 to-rose-500/15 text-fuchsia-700 shadow-[0_0_28px_-12px_rgba(217,70,239,0.9)] dark:text-fuchsia-200",
+      "border-2 border-ink bg-coral/15 text-coral shadow-[3px_3px_0_rgba(255,92,53,0.18)] dark:border-coral/50 dark:text-coral",
   },
   {
     label: "Motion & Print",
     icon: Sparkles,
     className:
-      "border-emerald-400/30 bg-gradient-to-r from-emerald-500/20 via-teal-500/10 to-teal-500/15 text-emerald-700 shadow-[0_0_28px_-12px_rgba(16,185,129,0.9)] dark:text-emerald-200",
+      "border-2 border-ink bg-blue-500/15 text-cobalt shadow-[3px_3px_0_rgba(36,87,255,0.18)] dark:border-blue-400/40 dark:text-blue-300",
   },
 ];
 
@@ -89,7 +89,7 @@ function CursorSpotlight() {
         className="cursor-spotlight-glow absolute left-0 top-0 h-[640px] w-[640px] rounded-full opacity-0"
         style={{
           background:
-            "radial-gradient(circle, rgba(99,102,241,0.18) 0%, rgba(6,182,212,0.11) 38%, rgba(217,70,239,0.05) 58%, transparent 72%)",
+            "radial-gradient(circle, rgba(255,92,53,0.18) 0%, rgba(36,87,255,0.10) 38%, rgba(216,255,92,0.08) 58%, transparent 72%)",
         }}
       />
     </div>
@@ -156,14 +156,14 @@ export default function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div className="absolute left-1/2 top-0 h-72 w-full max-w-5xl -translate-x-1/2 rounded-full bg-indigo-500/10 blur-[140px]" />
-        <div className="absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-fuchsia-500/10 blur-[120px]" />
-        <div className="absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-cyan-500/10 blur-[120px]" />
+        <div className="absolute left-1/2 top-0 h-72 w-full max-w-5xl -translate-x-1/2 rounded-full bg-coral/15 blur-[140px]" />
+        <div className="absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-blue-500/15 blur-[120px]" />
+        <div className="absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-lime/20 blur-[120px]" />
       </div>
 
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 pb-24 lg:grid-cols-[minmax(0,1fr)_28.5rem] lg:gap-20 lg:pb-32 xl:grid-cols-[minmax(0,1fr)_30rem]">
         <ScrollReveal direction="left" className="space-y-8">
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 shadow-[0_0_30px_-12px_rgba(16,185,129,0.8)] backdrop-blur dark:text-emerald-200">
+          <span className="inline-flex items-center gap-2.5 rounded-full border-2 border-ink bg-lime/70 px-3.5 py-1.5 text-xs font-black uppercase tracking-wide text-ink shadow-[3px_3px_0_rgba(23,19,15,0.16)] backdrop-blur dark:border-paper/20 dark:text-ink">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -172,15 +172,15 @@ export default function Hero() {
           </span>
 
           <div className="space-y-5">
-            <h1 className="text-balance text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl xl:text-7xl dark:text-white">
+            <h1 className="font-display text-balance text-4xl font-black uppercase leading-[0.95] tracking-tight text-ink sm:text-5xl lg:text-6xl xl:text-7xl dark:text-paper">
               Hi, I&apos;m{" "}
-              <span className="text-gradient drop-shadow-[0_2px_32px_rgba(99,102,241,0.35)]">
+              <span className="text-coral dark:text-coral">
                 {name}
               </span>
             </h1>
 
             <p className="min-h-[5.5rem] w-full max-w-full overflow-visible text-lg font-semibold leading-snug text-slate-700 sm:min-h-[3rem] sm:text-xl lg:min-h-[2.5rem] lg:text-2xl dark:text-slate-200">
-              <span className="block w-full bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 bg-clip-text text-transparent dark:from-cyan-400 dark:via-indigo-400 dark:to-fuchsia-400">
+              <span className="block w-full text-cobalt dark:text-lime">
                 <Typewriter
                   phrases={HERO_TYPEWRITER_PHRASES}
                   className="inline-block max-w-full break-words [text-wrap:pretty]"
@@ -189,7 +189,7 @@ export default function Hero() {
                   typingSpeed={48}
                   deletingSpeed={24}
                   pauseDuration={1800}
-                  cursorClassName="text-indigo-500 dark:text-indigo-400"
+                  cursorClassName="text-coral dark:text-coral"
                 />
               </span>
             </p>
@@ -202,7 +202,7 @@ export default function Hero() {
                   <span
                     key={pillar.label}
                     className={cn(
-                      "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold backdrop-blur transition duration-300 hover:-translate-y-0.5",
+                      "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold backdrop-blur transition duration-300 hover:-translate-y-0.5",
                       pillar.className,
                     )}
                   >
@@ -224,7 +224,7 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_16px_50px_-16px_rgba(99,102,241,1)] transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+              className="group inline-flex items-center gap-2 rounded-full border-2 border-ink bg-coral px-6 py-3 text-sm font-black text-ink shadow-[4px_4px_0_rgba(23,19,15,0.2)] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_rgba(23,19,15,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral dark:border-coral/70 dark:shadow-[4px_4px_0_rgba(255,92,53,0.25)] dark:hover:shadow-[6px_6px_0_rgba(255,92,53,0.25)]"
             >
               View Projects
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -232,7 +232,7 @@ export default function Hero() {
             <a
               href={resumeUrl}
               download
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-6 py-3 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-indigo-400/40 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:border-white/15 dark:bg-slate-950/70 dark:text-slate-200 dark:hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-[#fffdf7]/90 px-6 py-3 text-sm font-bold text-ink shadow-[4px_4px_0_rgba(23,19,15,0.14)] backdrop-blur transition hover:-translate-y-0.5 hover:bg-lime/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral dark:border-paper/20 dark:bg-[#15110f]/80 dark:text-paper"
             >
               Download CV
               <Download className="h-4 w-4" />
@@ -241,7 +241,7 @@ export default function Hero() {
               href={githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-700 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-indigo-400/40 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:border-white/15 dark:bg-slate-950/70 dark:text-slate-300 dark:hover:text-white"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-[#fffdf7]/90 text-ink shadow-[4px_4px_0_rgba(23,19,15,0.14)] backdrop-blur transition hover:-translate-y-0.5 hover:bg-lime/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral dark:border-paper/20 dark:bg-[#15110f]/80 dark:text-paper"
               aria-label="Open GitHub profile"
             >
               <GitBranch className="h-4 w-4" />
@@ -283,18 +283,18 @@ export default function Hero() {
             >
             <div
               aria-hidden
-              className="pointer-events-none absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-indigo-500/35 via-fuchsia-500/20 to-cyan-400/30 opacity-80 blur-3xl transition duration-700 group-hover/visual:opacity-100 group-hover/visual:blur-[60px]"
+              className="pointer-events-none absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-coral/35 via-blue-500/20 to-lime/30 opacity-80 blur-3xl transition duration-700 group-hover/visual:opacity-100 group-hover/visual:blur-[60px]"
             />
 
-            <div className="relative h-full w-full overflow-hidden rounded-[2.25rem] bg-slate-950/60 p-[1.5px] shadow-[0_30px_80px_-30px_rgba(15,23,42,0.65)] transition duration-500 group-hover/visual:shadow-[0_0_100px_-20px_rgba(99,102,241,0.75)] dark:shadow-black/60">
+            <div className="relative h-full w-full overflow-hidden rounded-[2.25rem] border-2 border-ink bg-[#fffdf7]/80 p-2 shadow-[8px_8px_0_rgba(23,19,15,0.18)] transition duration-500 group-hover/visual:shadow-[12px_12px_0_rgba(255,92,53,0.24)] dark:border-paper/20 dark:bg-[#15110f]/80 dark:shadow-[8px_8px_0_rgba(0,0,0,0.6)]">
               <div
                 aria-hidden
-                className="animate-ring-orbit absolute -inset-[75%] bg-[conic-gradient(from_0deg,transparent_0deg,rgba(99,102,241,0.95)_55deg,rgba(6,182,212,0.9)_110deg,rgba(217,70,239,0.9)_180deg,transparent_260deg,transparent_360deg)] opacity-70 transition-opacity duration-500 group-hover/visual:opacity-100"
+                className="animate-ring-orbit absolute -inset-[75%] bg-[conic-gradient(from_0deg,transparent_0deg,rgba(255,92,53,0.95)_55deg,rgba(36,87,255,0.9)_110deg,rgba(216,255,92,0.9)_180deg,transparent_260deg,transparent_360deg)] opacity-70 transition-opacity duration-500 group-hover/visual:opacity-100"
               />
-              <div className="relative h-full overflow-hidden rounded-[2.2rem] border border-white/15 bg-slate-950/80 p-2 backdrop-blur-xl">
-                <div className="relative h-full overflow-hidden rounded-[1.85rem] bg-slate-950">
+              <div className="relative h-full overflow-hidden rounded-[1.8rem] border border-ink/10 bg-[#fffdf7]/90 p-2 backdrop-blur-xl dark:border-white/10 dark:bg-[#0d0b0a]/80">
+                <div className="relative h-full overflow-hidden rounded-[1.5rem] bg-[#17130f]">
                   {photoFailed ? (
-                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-7xl font-black text-white">
+                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-coral via-cobalt to-lime font-display text-7xl font-black text-ink">
                       {initials}
                     </div>
                   ) : (
@@ -311,7 +311,7 @@ export default function Hero() {
 
                   <div
                     aria-hidden
-                    className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/80 via-slate-950/5 to-transparent"
+                    className="absolute inset-0 z-10 bg-gradient-to-t from-ink/85 via-ink/5 to-transparent"
                   />
                   <div
                     aria-hidden
@@ -346,7 +346,7 @@ export default function Hero() {
             </div>
 
             <div className="absolute left-2 top-8 z-30 animate-float sm:-left-6 lg:-left-10">
-              <div className="group/badge flex w-[12rem] items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white/85 p-3 shadow-[0_18px_50px_-20px_rgba(15,23,42,0.12)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-indigo-400/50 hover:shadow-[0_0_45px_-15px_rgba(99,102,241,0.25)] dark:border-white/10 dark:bg-slate-950/70 dark:shadow-[0_18px_50px_-20px_rgba(15,23,42,0.55)] dark:hover:shadow-[0_0_45px_-15px_rgba(99,102,241,0.8)]">
+              <div className="group/badge flex w-[12rem] items-center gap-2.5 rounded-2xl border-2 border-ink bg-[#fffdf7]/95 p-3 shadow-[0_18px_50px_-20px_rgba(15,23,42,0.12)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-indigo-400/50 hover:shadow-[0_0_45px_-15px_rgba(99,102,241,0.25)] dark:border-white/10 dark:bg-slate-950/70 dark:shadow-[0_18px_50px_-20px_rgba(15,23,42,0.55)] dark:hover:shadow-[0_0_45px_-15px_rgba(99,102,241,0.8)]">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 text-indigo-600 ring-1 ring-indigo-400/25 transition-transform duration-300 group-hover/badge:-rotate-6 group-hover/badge:scale-110 dark:text-indigo-300">
                   <GraduationCap className="h-5 w-5" />
                 </span>
@@ -355,14 +355,14 @@ export default function Hero() {
                     Education
                   </p>
                   <p className="mt-0.5 text-xs font-semibold leading-snug text-slate-900 dark:text-white">
-                    3rd Year MIS @ SETEC
+                    3rd Year MIS + Design @ SETEC
                   </p>
                 </div>
               </div>
             </div>
 
             <div className="absolute bottom-28 right-2 z-30 animate-float-slow sm:-right-6 lg:-right-10">
-              <div className="group/badge w-[13.5rem] rounded-2xl border border-slate-200/80 bg-white/85 p-3.5 shadow-[0_18px_50px_-20px_rgba(15,23,42,0.12)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-fuchsia-400/50 hover:shadow-[0_0_45px_-15px_rgba(217,70,239,0.2)] dark:border-white/10 dark:bg-slate-950/70 dark:shadow-[0_18px_50px_-20px_rgba(15,23,42,0.55)] dark:hover:shadow-[0_0_45px_-15px_rgba(217,70,239,0.75)]">
+              <div className="group/badge w-[13.5rem] rounded-2xl border-2 border-ink bg-[#fffdf7]/95 p-3.5 shadow-[0_18px_50px_-20px_rgba(15,23,42,0.12)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-fuchsia-400/50 hover:shadow-[0_0_45px_-15px_rgba(217,70,239,0.2)] dark:border-white/10 dark:bg-slate-950/70 dark:shadow-[0_18px_50px_-20px_rgba(15,23,42,0.55)] dark:hover:shadow-[0_0_45px_-15px_rgba(217,70,239,0.75)]">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-fuchsia-500/10 text-fuchsia-600 ring-1 ring-fuchsia-400/25 transition-transform duration-300 group-hover/badge:rotate-6 group-hover/badge:scale-110 dark:text-fuchsia-300">
@@ -389,7 +389,7 @@ export default function Hero() {
             </div>
 
             <div className="absolute bottom-6 left-3 z-30 sm:-left-5 sm:bottom-8 lg:-left-8">
-              <div className="group/badge flex w-[11.5rem] items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white/85 p-3 shadow-[0_18px_50px_-20px_rgba(15,23,42,0.12)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/50 hover:shadow-[0_0_45px_-15px_rgba(16,185,129,0.2)] dark:border-white/10 dark:bg-slate-950/70 dark:shadow-[0_18px_50px_-20px_rgba(15,23,42,0.55)] dark:hover:shadow-[0_0_45px_-15px_rgba(16,185,129,0.8)]">
+              <div className="group/badge flex w-[11.5rem] items-center gap-2.5 rounded-2xl border-2 border-ink bg-[#fffdf7]/95 p-3 shadow-[0_18px_50px_-20px_rgba(15,23,42,0.12)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/50 hover:shadow-[0_0_45px_-15px_rgba(16,185,129,0.2)] dark:border-white/10 dark:bg-slate-950/70 dark:shadow-[0_18px_50px_-20px_rgba(15,23,42,0.55)] dark:hover:shadow-[0_0_45px_-15px_rgba(16,185,129,0.8)]">
                 <span
                   role="status"
                   aria-label="Available for roles"
