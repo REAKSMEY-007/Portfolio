@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
+  ArrowLeft,
   CheckCircle2,
   Download,
   ExternalLink,
@@ -18,6 +19,17 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const isPdf = project?.image.toLowerCase().endsWith(".pdf");
   const isVideo = Boolean(project?.videoUrl);
+  const onCloseRef = useRef(onClose);
+  const lightboxOpenRef = useRef(false);
+  const closedByPopStateRef = useRef(false);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    lightboxOpenRef.current = lightboxOpen;
+  }, [lightboxOpen]);
 
   useEffect(() => {
     setImageFailed(false);
@@ -43,6 +55,36 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [project, onClose, lightboxOpen]);
+
+  useEffect(() => {
+    if (!project) return;
+
+    closedByPopStateRef.current = false;
+    window.history.pushState({ portfolioProjectModal: project.id }, "");
+
+    const handlePopState = () => {
+      if (lightboxOpenRef.current) {
+        lightboxOpenRef.current = false;
+        setLightboxOpen(false);
+        return;
+      }
+
+      closedByPopStateRef.current = true;
+      onCloseRef.current();
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+
+      if (!closedByPopStateRef.current) {
+        window.history.back();
+      }
+
+      closedByPopStateRef.current = false;
+    };
+  }, [project?.id]);
 
   if (!project) return null;
 
@@ -118,19 +160,30 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           )}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
 
-          <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-3">
-            <span className="rounded-full border border-white/20 bg-slate-950/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">
+          <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4 sm:gap-3">
+            <span className="max-w-[45%] truncate rounded-full border border-white/20 bg-slate-950/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">
               {project.category}
             </span>
-            <button
-              type="button"
-              onClick={onClose}
-              autoFocus
-              aria-label="Close project details"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-slate-950/50 text-white backdrop-blur-md transition hover:bg-slate-950/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                autoFocus
+                aria-label="Back to projects"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/50 px-3 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-slate-950/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Back
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close project details"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-slate-950/50 text-white backdrop-blur-md transition hover:bg-slate-950/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-7">
