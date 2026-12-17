@@ -162,20 +162,6 @@ export const SKILLS_DATA: SkillCategory[] = [
     ],
   },
   {
-    id: "digital-media",
-    title: "Digital & Social Media",
-    icon: "web",
-    description: "Content designed for screens and social platforms.",
-    skills: [
-      "Social Media Design",
-      "Content Creation",
-      "Poster & Banner Design",
-      "Photo Editing",
-      "Motion Graphics",
-      "Basic Video Editing",
-    ],
-  },
-  {
     id: "soft-skills",
     title: "Soft Skills",
     icon: "soft",

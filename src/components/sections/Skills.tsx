@@ -92,7 +92,6 @@ const SKILL_TONES: Record<
 
 const BENTO_SPANS: Record<string, string> = {
   "adobe-suite": "md:col-span-2 lg:col-span-2 lg:row-span-2",
-  "digital-media": "lg:col-span-1",
   "soft-skills": "md:col-span-2 lg:col-span-3",
 };
 
@@ -218,7 +217,6 @@ const SKILL_ICON_GLOWS: Record<string, string> = {
 
 const SKILL_GRIDS: Record<string, string> = {
   "adobe-suite": "grid-cols-2 sm:grid-cols-3",
-  "digital-media": "grid-cols-2 sm:grid-cols-3",
   "soft-skills": "grid-cols-2 sm:grid-cols-4",
 };
 
