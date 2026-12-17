@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   ArrowUpRight,
+  Download,
   ExternalLink,
   GitBranch,
   ImageOff,
@@ -37,7 +38,7 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
               alt={`${project.title} preview`}
               loading="lazy"
               onError={() => setImageFailed(true)}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
@@ -117,6 +118,19 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
           >
             <GitBranch className="h-3.5 w-3.5" />
             GitHub
+          </a>
+        )}
+
+        {project.downloadUrl && (
+          <a
+            href={project.downloadUrl}
+            download
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/80 px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-900 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:text-white"
+          >
+            <Download className="h-3.5 w-3.5" />
+            PDF
           </a>
         )}
       </div>

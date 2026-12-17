@@ -58,31 +58,31 @@ const SECTION_REACTIONS: Record<
   projects: {
     label: "Projects",
     expression: "code",
-    message: "Checking out Reaksmey's Laravel & Angular projects!",
+    message: "Checking out Reaksmey's design work — branding to motion!",
   },
   skills: {
     label: "Skills",
     expression: "spark",
-    message: "6+ Adobe Creative Suite tools mastered, plus 7+ web dev technologies!",
+    message: "Adobe Creative Suite mastered, plus branding and motion skills!",
   },
   experience: {
     label: "Experience",
     expression: "graduate",
-    message: "3rd-Year MIS student at SETEC & Facebook Manager at MSA!",
+    message: "Creative designer with real marketing and content experience!",
   },
   contact: {
     label: "Contact",
     expression: "wink",
-    message: "Looking to hire in Phnom Penh? Call 066 530 609!",
+    message: "Need a designer in Phnom Penh? Call 066 530 609!",
   },
 };
 
 const QUICK_ASKS: QuickAsk[] = [
   {
     id: "stack",
-    label: "Tech Stack",
-    question: "Full-stack stack?",
-    answer: "Angular, Laravel, PHP, Node.js, HTML/CSS & JavaScript.",
+    label: "Design Focus",
+    question: "What do you design?",
+    answer: "Brand identities, social media content, print materials, and motion graphics.",
   },
   {
     id: "adobe",
@@ -93,17 +93,17 @@ const QUICK_ASKS: QuickAsk[] = [
   },
   {
     id: "education",
-    label: "Education",
-    question: "Education & IT labs?",
+    label: "Experience",
+    question: "Where have you worked?",
     answer:
-      "3rd-Year B.S. in MIS at SETEC Institute — VMware virtualization & network configuration.",
+      "Facebook content management at MSA Marketing and customer-facing service experience in Phnom Penh.",
   },
   {
     id: "hire",
     label: "Hire Me",
     question: "Available for hire in Phnom Penh?",
     answer:
-      "Yes — entry-level IT, web dev & multimedia roles. Call 066 530 609.",
+      "Yes — open to graphic design roles and freelance projects. Call 066 530 609.",
   },
 ];
 

@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import {
   ArrowRight,
-  Code2,
   Download,
   GitBranch,
   GraduationCap,
   Mail,
   MapPin,
   Palette,
-  Server,
+  PenTool,
+  Sparkles,
 } from "lucide-react";
 import { DEVELOPER_PROFILE } from "../../constants/portfolioData";
 import { cn } from "../../utils/cn";
@@ -17,29 +17,29 @@ import Typewriter from "../ui/Typewriter";
 
 const PILLARS = [
   {
-    label: "Full-Stack Web Dev",
-    icon: Code2,
+    label: "Brand Identity",
+    icon: PenTool,
     className:
       "border-indigo-400/30 bg-gradient-to-r from-indigo-500/20 via-cyan-500/10 to-cyan-500/15 text-indigo-700 shadow-[0_0_28px_-12px_rgba(99,102,241,0.9)] dark:text-indigo-200",
   },
   {
-    label: "Multimedia Design",
+    label: "Social Media Design",
     icon: Palette,
     className:
       "border-fuchsia-400/30 bg-gradient-to-r from-fuchsia-500/20 via-rose-500/10 to-rose-500/15 text-fuchsia-700 shadow-[0_0_28px_-12px_rgba(217,70,239,0.9)] dark:text-fuchsia-200",
   },
   {
-    label: "IT & Virtualization",
-    icon: Server,
+    label: "Motion & Print",
+    icon: Sparkles,
     className:
       "border-emerald-400/30 bg-gradient-to-r from-emerald-500/20 via-teal-500/10 to-teal-500/15 text-emerald-700 shadow-[0_0_28px_-12px_rgba(16,185,129,0.9)] dark:text-emerald-200",
   },
 ];
 
 const HERO_TYPEWRITER_PHRASES = [
-  "Full-Stack Web Developer",
-  "Multimedia & Graphic Designer",
-  "IT & Virtualization Specialist",
+  "Graphic Designer",
+  "Social Media Designer",
+  "Motion & Print Designer",
 ] as const;
 
 function CursorSpotlight() {
@@ -106,7 +106,6 @@ export default function Hero() {
     avatar,
     resumeUrl,
     githubUrl,
-    stats,
   } = DEVELOPER_PROFILE;
 
   const [failedAvatar, setFailedAvatar] = useState<string | null>(null);
@@ -169,7 +168,7 @@ export default function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            Available for Internship &amp; Entry-Level IT Roles in Phnom Penh
+            Available for Graphic Design Roles &amp; Freelance in Phnom Penh
           </span>
 
           <div className="space-y-5">
@@ -356,7 +355,7 @@ export default function Hero() {
                     Education
                   </p>
                   <p className="mt-0.5 text-xs font-semibold leading-snug text-slate-900 dark:text-white">
-                    {stats[0]?.value ?? "3rd"} Year MIS @ SETEC
+                    3rd Year MIS @ SETEC
                   </p>
                 </div>
               </div>
@@ -367,10 +366,10 @@ export default function Hero() {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-fuchsia-500/10 text-fuchsia-600 ring-1 ring-fuchsia-400/25 transition-transform duration-300 group-hover/badge:rotate-6 group-hover/badge:scale-110 dark:text-fuchsia-300">
-                      <Code2 className="h-3.5 w-3.5" />
+                      <PenTool className="h-3.5 w-3.5" />
                     </span>
                     <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
-                      Stack highlights
+                      Design tools
                     </p>
                   </div>
                   <span className="rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
@@ -378,8 +377,8 @@ export default function Hero() {
                   </span>
                 </div>
                 <p className="mt-2 whitespace-nowrap text-[11px] font-semibold text-slate-900 dark:text-white">
-                  Angular <span className="text-indigo-300">•</span> Laravel{" "}
-                  <span className="text-fuchsia-300">•</span> Node
+                  Photoshop <span className="text-indigo-300">•</span> Illustrator{" "}
+                  <span className="text-fuchsia-300">•</span> InDesign
                 </p>
                 <div className="mt-2 flex gap-1">
                   <span className="h-1 flex-1 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400" />

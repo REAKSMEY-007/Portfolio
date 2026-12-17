@@ -2,18 +2,21 @@ import { Fragment, type ReactNode } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  Bot,
+  BookOpen,
+  Camera,
+  Clapperboard,
   Clock,
-  Code2,
-  Cpu,
-  Database,
+  Film,
+  Frame,
+  Layout,
   MessageCircle,
   Monitor,
-  Network,
   Palette,
-  RefreshCw,
-  Server,
+  PenTool,
+  Share2,
   Sparkles,
+  SwatchBook,
+  Type,
   Users,
   Wand2,
   type LucideIcon,
@@ -25,21 +28,12 @@ import { cn } from "../../utils/cn";
 import ScrollReveal from "../ui/ScrollReveal";
 import SectionTitle from "../ui/SectionTitle";
 import SpotlightCard from "../ui/SpotlightCard";
-import angularLogo from "../../assets/icons/angular-original.svg";
-import css3Logo from "../../assets/icons/css3-original.svg";
-import html5Logo from "../../assets/icons/html5-original.svg";
-import javascriptLogo from "../../assets/icons/javascript-original.svg";
-import laravelLogo from "../../assets/icons/laravel-original.svg";
-import nodejsLogo from "../../assets/icons/nodejs-original.svg";
-import phpLogo from "../../assets/icons/php-original.svg";
-import windowsLogo from "../../assets/icons/windows11-original.svg";
 import photoshopLogo from "../../assets/icons/photoshop.svg";
 import illustratorLogo from "../../assets/icons/illustrator.svg";
 import indesignLogo from "../../assets/icons/indesign.svg";
 import premiereProLogo from "../../assets/icons/premierepro.svg";
 import afterEffectsLogo from "../../assets/icons/aftereffects.svg";
 import animateLogo from "../../assets/icons/animate.svg";
-import vmwareLogo from "../../assets/icons/vmware.svg";
 
 const SKILL_TONES: Record<
   SkillIcon,
@@ -55,14 +49,14 @@ const SKILL_TONES: Record<
   }
 > = {
   web: {
-    icon: Code2,
+    icon: Monitor,
     iconClass: "bg-indigo-500/15 text-indigo-300 ring-1 ring-indigo-400/30",
     glow: "99, 102, 241",
     aura: "bg-indigo-500/25",
     border: "hover:border-indigo-400/50",
     shadow: "hover:shadow-[0_0_70px_-25px_rgba(99,102,241,0.95)]",
     ribbon: "from-indigo-500/20 via-cyan-500/10 to-transparent",
-    label: "Build",
+    label: "Create",
   },
   design: {
     icon: Palette,
@@ -72,17 +66,17 @@ const SKILL_TONES: Record<
     border: "hover:border-fuchsia-400/50",
     shadow: "hover:shadow-[0_0_70px_-25px_rgba(217,70,239,0.95)]",
     ribbon: "from-fuchsia-500/20 via-rose-500/10 to-transparent",
-    label: "Create",
+    label: "Design",
   },
   systems: {
-    icon: Server,
+    icon: PenTool,
     iconClass: "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30",
     glow: "16, 185, 129",
     aura: "bg-emerald-500/25",
     border: "hover:border-emerald-400/50",
     shadow: "hover:shadow-[0_0_70px_-25px_rgba(16,185,129,0.95)]",
     ribbon: "from-emerald-500/20 via-teal-500/10 to-transparent",
-    label: "Run",
+    label: "Craft",
   },
   soft: {
     icon: Users,
@@ -97,9 +91,8 @@ const SKILL_TONES: Record<
 };
 
 const BENTO_SPANS: Record<string, string> = {
-  "web-dev": "md:col-span-2 lg:col-span-2 lg:row-span-2",
-  "adobe-suite": "lg:col-span-1",
-  "it-systems": "lg:col-span-1",
+  "adobe-suite": "md:col-span-2 lg:col-span-2 lg:row-span-2",
+  "digital-media": "lg:col-span-1",
   "soft-skills": "md:col-span-2 lg:col-span-3",
 };
 
@@ -136,37 +129,30 @@ function LogoImage({
 const ICON_SIZE = 40;
 
 const SKILL_ICONS: Record<string, ReactNode> = {
-  HTML: <LogoImage src={html5Logo} size={ICON_SIZE} />,
-  CSS: <LogoImage src={css3Logo} size={ICON_SIZE} />,
-  JavaScript: <LogoImage src={javascriptLogo} size={ICON_SIZE} />,
-  Angular: <LogoImage src={angularLogo} size={ICON_SIZE} />,
-  "Node.js": <LogoImage src={nodejsLogo} size={ICON_SIZE} />,
-  PHP: <LogoImage src={phpLogo} size={ICON_SIZE} />,
-  Laravel: <LogoImage src={laravelLogo} size={ICON_SIZE} />,
+  "Logo Design": <PenTool aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-fuchsia-500 dark:text-fuchsia-300" />,
+  "Brand Identity": <SwatchBook aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-indigo-500 dark:text-indigo-300" />,
+  Typography: <Type aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-sky-500 dark:text-sky-300" />,
+  "Color Theory": <Palette aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-rose-500 dark:text-rose-300" />,
+  "Layout Design": <Layout aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-emerald-500 dark:text-emerald-300" />,
+  "Visual Storytelling": <BookOpen aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-amber-500 dark:text-amber-300" />,
   Photoshop: <LogoImage src={photoshopLogo} size={ICON_SIZE} />,
   Illustrator: <LogoImage src={illustratorLogo} size={ICON_SIZE} />,
   InDesign: <LogoImage src={indesignLogo} size={ICON_SIZE} />,
   "Premiere Pro": <LogoImage src={premiereProLogo} size={ICON_SIZE} />,
   "After Effects": <LogoImage src={afterEffectsLogo} size={ICON_SIZE} />,
   Animate: <LogoImage src={animateLogo} size={ICON_SIZE} />,
-  "VMware Workstation": (
-    <LogoImage src={vmwareLogo} width={72} height={18} className="max-w-[72px] dark:brightness-0 dark:invert" />
-  ),
-  "Network configuration & virtualization": (
-    <Network aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-cyan-500 dark:text-cyan-300" />
-  ),
-  "Computer hardware troubleshooting": (
-    <Cpu aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-amber-500 dark:text-amber-300" />
-  ),
-  "Windows operating systems": <LogoImage src={windowsLogo} size={ICON_SIZE} />,
+  "Social Media Design": <Share2 aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-cyan-500 dark:text-cyan-300" />,
+  "Content Creation": <Sparkles aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-violet-500 dark:text-violet-300" />,
+  "Poster & Banner Design": <Frame aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-pink-500 dark:text-pink-300" />,
+  "Photo Editing": <Camera aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-sky-500 dark:text-sky-300" />,
+  "Motion Graphics": <Clapperboard aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-indigo-500 dark:text-indigo-300" />,
+  "Basic Video Editing": <Film aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-emerald-500 dark:text-emerald-300" />,
+  Creativity: <Wand2 aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-fuchsia-500 dark:text-fuchsia-300" />,
   "Communication skills": (
     <MessageCircle aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-sky-500 dark:text-sky-300" />
   ),
   "Time management": (
     <Clock aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-amber-500 dark:text-amber-300" />
-  ),
-  "Adaptability & flexibility": (
-    <RefreshCw aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-emerald-500 dark:text-emerald-300" />
   ),
   "Collaboration & teamwork": (
     <Users aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-fuchsia-500 dark:text-fuchsia-300" />
@@ -174,64 +160,65 @@ const SKILL_ICONS: Record<string, ReactNode> = {
 };
 
 const SKILL_GLOWS: Record<string, string> = {
-  HTML: "hover:border-orange-400/40 hover:shadow-orange-500/20",
-  CSS: "hover:border-blue-400/40 hover:shadow-blue-500/20",
-  JavaScript: "hover:border-yellow-400/40 hover:shadow-yellow-400/20",
-  Angular: "hover:border-red-400/40 hover:shadow-red-500/20",
-  "Node.js": "hover:border-green-400/40 hover:shadow-green-500/20",
-  PHP: "hover:border-indigo-400/40 hover:shadow-indigo-400/20",
-  Laravel: "hover:border-red-400/40 hover:shadow-red-400/20",
+  "Logo Design": "hover:border-fuchsia-400/40 hover:shadow-fuchsia-500/20",
+  "Brand Identity": "hover:border-indigo-400/40 hover:shadow-indigo-500/20",
+  Typography: "hover:border-sky-400/40 hover:shadow-sky-500/20",
+  "Color Theory": "hover:border-rose-400/40 hover:shadow-rose-500/20",
+  "Layout Design": "hover:border-emerald-400/40 hover:shadow-emerald-500/20",
+  "Visual Storytelling": "hover:border-amber-400/40 hover:shadow-amber-500/20",
   Photoshop: "hover:border-sky-400/40 hover:shadow-sky-500/20",
   Illustrator: "hover:border-orange-400/40 hover:shadow-orange-500/20",
   InDesign: "hover:border-pink-400/40 hover:shadow-pink-500/20",
   "Premiere Pro": "hover:border-violet-400/40 hover:shadow-violet-500/20",
   "After Effects": "hover:border-indigo-400/40 hover:shadow-indigo-500/20",
   Animate: "hover:border-red-400/40 hover:shadow-red-400/20",
-  "VMware Workstation": "hover:border-amber-400/40 hover:shadow-amber-500/20",
-  "Network configuration & virtualization": "hover:border-cyan-400/40 hover:shadow-cyan-500/20",
-  "Computer hardware troubleshooting": "hover:border-amber-400/40 hover:shadow-amber-500/20",
-  "Windows operating systems": "hover:border-sky-400/40 hover:shadow-sky-500/20",
+  "Social Media Design": "hover:border-cyan-400/40 hover:shadow-cyan-500/20",
+  "Content Creation": "hover:border-violet-400/40 hover:shadow-violet-500/20",
+  "Poster & Banner Design": "hover:border-pink-400/40 hover:shadow-pink-500/20",
+  "Photo Editing": "hover:border-sky-400/40 hover:shadow-sky-500/20",
+  "Motion Graphics": "hover:border-indigo-400/40 hover:shadow-indigo-500/20",
+  "Basic Video Editing": "hover:border-emerald-400/40 hover:shadow-emerald-500/20",
+  Creativity: "hover:border-fuchsia-400/40 hover:shadow-fuchsia-500/20",
   "Communication skills": "hover:border-sky-400/40 hover:shadow-sky-500/20",
   "Time management": "hover:border-amber-400/40 hover:shadow-amber-500/20",
-  "Adaptability & flexibility": "hover:border-emerald-400/40 hover:shadow-emerald-500/20",
   "Collaboration & teamwork": "hover:border-fuchsia-400/40 hover:shadow-fuchsia-500/20",
 };
 
 const SKILL_LEVELS: Record<string, string> = {
-  HTML: "Core", CSS: "Core", JavaScript: "Core", Angular: "Core", "Node.js": "Core", PHP: "Core", Laravel: "Core",
-  Photoshop: "Design", Illustrator: "Design", InDesign: "Design", "Premiere Pro": "Design", "After Effects": "Design", Animate: "Design",
-  "VMware Workstation": "Systems", "Network configuration & virtualization": "Systems", "Computer hardware troubleshooting": "Systems", "Windows operating systems": "Systems",
-  "Communication skills": "Soft", "Time management": "Soft", "Adaptability & flexibility": "Soft", "Collaboration & teamwork": "Soft",
+  "Logo Design": "Brand", "Brand Identity": "Brand", Typography: "Brand", "Color Theory": "Brand", "Layout Design": "Brand", "Visual Storytelling": "Brand",
+  Photoshop: "Adobe", Illustrator: "Adobe", InDesign: "Adobe", "Premiere Pro": "Adobe", "After Effects": "Adobe", Animate: "Adobe",
+  "Social Media Design": "Digital", "Content Creation": "Digital", "Poster & Banner Design": "Digital", "Photo Editing": "Digital", "Motion Graphics": "Digital", "Basic Video Editing": "Digital",
+  Creativity: "Soft", "Communication skills": "Soft", "Time management": "Soft", "Collaboration & teamwork": "Soft",
 };
 
 const SKILL_ICON_GLOWS: Record<string, string> = {
-  HTML: "bg-orange-500/25",
-  CSS: "bg-blue-500/25",
-  JavaScript: "bg-yellow-400/25",
-  Angular: "bg-red-500/25",
-  "Node.js": "bg-green-500/25",
-  PHP: "bg-indigo-400/25",
-  Laravel: "bg-red-400/25",
+  "Logo Design": "bg-fuchsia-500/25",
+  "Brand Identity": "bg-indigo-500/25",
+  Typography: "bg-sky-500/25",
+  "Color Theory": "bg-rose-500/25",
+  "Layout Design": "bg-emerald-500/25",
+  "Visual Storytelling": "bg-amber-500/25",
   Photoshop: "bg-sky-500/25",
   Illustrator: "bg-orange-500/25",
   InDesign: "bg-pink-500/25",
   "Premiere Pro": "bg-violet-500/25",
   "After Effects": "bg-indigo-500/25",
   Animate: "bg-red-400/25",
-  "VMware Workstation": "bg-amber-500/25",
-  "Network configuration & virtualization": "bg-cyan-500/25",
-  "Computer hardware troubleshooting": "bg-amber-500/25",
-  "Windows operating systems": "bg-sky-500/25",
+  "Social Media Design": "bg-cyan-500/25",
+  "Content Creation": "bg-violet-500/25",
+  "Poster & Banner Design": "bg-pink-500/25",
+  "Photo Editing": "bg-sky-500/25",
+  "Motion Graphics": "bg-indigo-500/25",
+  "Basic Video Editing": "bg-emerald-500/25",
+  Creativity: "bg-fuchsia-500/25",
   "Communication skills": "bg-sky-500/25",
   "Time management": "bg-amber-500/25",
-  "Adaptability & flexibility": "bg-emerald-500/25",
   "Collaboration & teamwork": "bg-fuchsia-500/25",
 };
 
 const SKILL_GRIDS: Record<string, string> = {
-  "web-dev": "grid-cols-2 sm:grid-cols-3",
-  "adobe-suite": "grid-cols-2",
-  "it-systems": "grid-cols-2",
+  "adobe-suite": "grid-cols-2 sm:grid-cols-3",
+  "digital-media": "grid-cols-2 sm:grid-cols-3",
   "soft-skills": "grid-cols-2 sm:grid-cols-4",
 };
 
@@ -244,28 +231,28 @@ const STACK_NODES: {
   dotClass: string;
 }[] = [
   {
-    label: "Frontend",
-    stack: "HTML • CSS • JS • Angular",
-    icon: Monitor,
+    label: "Concept",
+    stack: "Research • Moodboard • Sketch",
+    icon: BookOpen,
     cardClass: "border-indigo-500/20 dark:border-indigo-400/20",
     iconClass: "bg-indigo-500/10 text-indigo-300",
     dotClass: "bg-indigo-400 shadow-[0_0_10px_rgba(129,140,248,0.95)]",
   },
   {
-    label: "Backend API",
-    stack: "Node.js • PHP • Laravel",
-    icon: Server,
+    label: "Design",
+    stack: "Photoshop • Illustrator • InDesign",
+    icon: Palette,
+    cardClass: "border-fuchsia-500/20 dark:border-fuchsia-400/20",
+    iconClass: "bg-fuchsia-500/10 text-fuchsia-300",
+    dotClass: "bg-fuchsia-400 shadow-[0_0_10px_rgba(232,121,249,0.95)]",
+  },
+  {
+    label: "Motion & Delivery",
+    stack: "Premiere • After Effects • Export",
+    icon: Film,
     cardClass: "border-emerald-500/20 dark:border-emerald-400/20",
     iconClass: "bg-emerald-500/10 text-emerald-300",
     dotClass: "bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.95)]",
-  },
-  {
-    label: "Database & Deployment",
-    stack: "SQL • APIs • Deployment",
-    icon: Database,
-    cardClass: "border-amber-500/20 dark:border-amber-400/20",
-    iconClass: "bg-amber-500/10 text-amber-300",
-    dotClass: "bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.95)]",
   },
 ];
 
@@ -330,7 +317,7 @@ export default function Skills() {
 
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionTitle {...SECTION_COPY.skills} index="02" icon={Code2} />
+          <SectionTitle {...SECTION_COPY.skills} index="02" icon={Palette} />
 
           <ScrollReveal direction="left" delay={120} className="w-full lg:max-w-md">
             <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/70 p-4 shadow-lg backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/55">
@@ -469,21 +456,21 @@ export default function Skills() {
                       ))}
                     </div>
 
-                    {category.id === "web-dev" && (
+                    {category.id === "adobe-suite" && (
                       <div className="mt-6 flex min-h-[12rem] flex-1 flex-col justify-center rounded-2xl border border-slate-200/80 bg-gradient-to-br from-indigo-500/8 via-white/70 to-fuchsia-500/8 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] dark:border-white/10 dark:from-indigo-500/10 dark:via-slate-900/40 dark:to-fuchsia-500/10 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div>
                             <p className="flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-indigo-600/80 dark:text-indigo-300/80">
                               <Wand2 className="h-3.5 w-3.5" />
-                              Full-Stack Architecture
+                              Creative Workflow
                             </p>
                             <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-white">
-                              From interface to deployment
+                              From concept to final delivery
                             </p>
                           </div>
                           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
-                            Connected
+                            End-to-end
                           </span>
                         </div>
 
@@ -504,7 +491,7 @@ export default function Skills() {
                         Domain 0{index + 1}
                       </span>
                       <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 transition duration-300 group-hover:text-indigo-500 dark:group-hover:text-indigo-300">
-                        <Bot className="h-3.5 w-3.5" />
+                        <Sparkles className="h-3.5 w-3.5" />
                         crafted
                         <ArrowUpRight className="h-4 w-4 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </span>

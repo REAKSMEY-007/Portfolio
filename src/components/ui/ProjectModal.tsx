@@ -1,26 +1,34 @@
 import { useEffect, useState } from "react";
 import {
   CheckCircle2,
+  Download,
   ExternalLink,
   GitBranch,
   ImageOff,
   X,
+  ZoomIn,
 } from "lucide-react";
 import type { ProjectModalProps } from "../../types/portfolio";
 import Badge from "./Badge";
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [imageFailed, setImageFailed] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const isPdf = project?.image.toLowerCase().endsWith(".pdf");
 
   useEffect(() => {
     setImageFailed(false);
+    setLightboxOpen(false);
   }, [project?.id]);
 
   useEffect(() => {
     if (!project) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        if (lightboxOpen) setLightboxOpen(false);
+        else onClose();
+      }
     };
 
     const previousOverflow = document.body.style.overflow;
@@ -31,7 +39,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, onClose, lightboxOpen]);
 
   if (!project) return null;
 
@@ -49,7 +57,21 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         onClick={(event) => event.stopPropagation()}
       >
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
-          {imageFailed ? (
+          {isPdf ? (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-slate-900 via-indigo-950/40 to-slate-900 text-slate-200">
+              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 font-mono text-lg font-bold tracking-widest text-indigo-200">
+                PDF
+              </div>
+              <a
+                href={project.image}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
+              >
+                Open PDF
+              </a>
+            </div>
+          ) : imageFailed ? (
             <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-slate-900 via-indigo-950/40 to-slate-900 text-slate-400">
               <ImageOff className="h-10 w-10" />
               <span className="text-xs font-semibold uppercase tracking-[0.18em]">
@@ -57,14 +79,25 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </span>
             </div>
           ) : (
-            <img
-              src={project.image}
-              alt={`${project.title} preview`}
-              onError={() => setImageFailed(true)}
-              className="h-full w-full object-cover"
-            />
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              className="group block h-full w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-indigo-400"
+              aria-label={`View full image of ${project.title}`}
+            >
+              <img
+                src={project.image}
+                alt={`${project.title} preview`}
+                onError={() => setImageFailed(true)}
+                className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.02]"
+              />
+              <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/60 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
+                <ZoomIn className="h-3.5 w-3.5" />
+                View full
+              </span>
+            </button>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
 
           <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-3">
             <span className="rounded-full border border-white/20 bg-slate-950/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">
@@ -137,34 +170,67 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
 
-          {(project.liveUrl || project.repoUrl) && (
-            <div className="flex flex-wrap gap-3 border-t border-slate-900/10 pt-6 dark:border-white/10">
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_28px_-8px_rgba(99,102,241,0.9)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
-                >
-                  <ExternalLink className="h-4 w-4" />
-                  Live site
-                </a>
-              )}
-              {project.repoUrl && (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/85 px-5 py-2.5 text-sm font-semibold text-slate-700 backdrop-blur transition hover:border-indigo-500/30 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-200 dark:hover:text-white"
-                >
-                  <GitBranch className="h-4 w-4" />
-                  Source code
-                </a>
-              )}
-            </div>
-          )}
+          <div className="flex flex-wrap gap-3 border-t border-slate-900/10 pt-6 dark:border-white/10">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_28px_-8px_rgba(99,102,241,0.9)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+              >
+                <ExternalLink className="h-4 w-4" />
+                Live site
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/85 px-5 py-2.5 text-sm font-semibold text-slate-700 backdrop-blur transition hover:border-indigo-500/30 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-200 dark:hover:text-white"
+              >
+                <GitBranch className="h-4 w-4" />
+                Source code
+              </a>
+            )}
+            <a
+              href={project.downloadUrl ?? project.image}
+              download
+              target={project.downloadUrl ? "_blank" : undefined}
+              rel={project.downloadUrl ? "noreferrer" : undefined}
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/85 px-5 py-2.5 text-sm font-semibold text-slate-700 backdrop-blur transition hover:border-indigo-500/30 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-200 dark:hover:text-white"
+            >
+              <Download className="h-4 w-4" />
+              {project.downloadUrl?.toLowerCase().endsWith(".pdf") ? "Download PDF" : "Download"}
+            </a>
+          </div>
         </div>
       </div>
+
+      {lightboxOpen && !imageFailed && !isPdf && (
+        <div
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/90 p-4"
+          onClick={() => setLightboxOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.title} full image`}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(false)}
+            aria-label="Close image viewer"
+            className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <img
+            src={project.image}
+            alt={`${project.title} full view`}
+            onClick={(event) => event.stopPropagation()}
+            className="max-h-[92vh] w-auto max-w-[96vw] rounded-lg object-contain shadow-2xl"
+          />
+        </div>
+      )}
     </div>
   );
 }

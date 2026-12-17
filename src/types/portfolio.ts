@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 
-export type ProjectCategory = "Web Dev" | "Design & Media" | "IT & Systems";
+export type ProjectCategory = "Branding" | "Social Media" | "Print Design" | "Motion";
 
 export type ProjectFilter = "All" | ProjectCategory;
 
@@ -17,6 +17,7 @@ export interface Project {
   featured?: boolean;
   liveUrl?: string;
   repoUrl?: string;
+  downloadUrl?: string;
   highlights: string[];
 }
 

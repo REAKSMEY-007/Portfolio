@@ -91,7 +91,7 @@ export default function Footer() {
           <p>
             © {year} {name}. All rights reserved.
           </p>
-          <p>Frontend development · Design · IT support</p>
+          <p>Branding · Social Media · Print · Motion</p>
         </div>
       </div>
     </footer>

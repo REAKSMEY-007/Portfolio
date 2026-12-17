@@ -15,26 +15,26 @@ const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 export const DEVELOPER_PROFILE: Profile = {
   name: "Duong Reaksmey",
-  role: "IT & Full-Stack Web Developer | Multimedia Designer",
+  role: "Graphic Designer | Social Media Designer",
   roles: [
-    "IT & Full-Stack Web Developer",
-    "Multimedia Designer",
-    "MIS Student",
+    "Graphic Designer",
+    "Social Media Designer",
+    "Motion & Print Designer",
   ],
   tagline:
-    "MIS student building practical web, design, and IT solutions while growing into a well-rounded IT professional.",
-  bio: "Motivated Information Technology (MIS) student at SETEC Institute seeking an entry-level position to apply academic knowledge and technical skills in a real-world environment, gain hands-on experience, and contribute to organizational goals while continuing to grow as an IT professional.",
+    "Graphic designer crafting bold brands, engaging social content, and clean visuals that tell a story.",
+  bio: "Creative graphic designer with hands-on experience in brand identity, social media content, print layouts, and motion graphics. Skilled across the Adobe Creative Suite, I turn ideas into clear, memorable visuals that connect with audiences and support real business goals.",
   location:
     "No. House 159, Lum Street, Svay Roleung Village, Sangkat O Bek Knam, Khan Sen Sok, Phnom Penh, Cambodia",
   email: "lovelove0969935644@gmail.com",
   phone: "066530609",
   avatar: publicAsset("profile.png"),
   resumeUrl: publicAsset("Duong_Reaksmey_CV.pdf"),
-  availability: "Open to entry-level IT & web development roles",
+  availability: "Open to graphic design roles & freelance projects",
   githubUrl: "https://github.com/REAKSMEY-007",
   stats: [
-    { value: "3rd", label: "Year MIS student" },
-    { value: "4", label: "Showcase projects" },
+    { value: "20+", label: "Design projects" },
+    { value: "4", label: "Showcase works" },
     { value: "2", label: "Work experiences" },
   ],
 };
@@ -50,145 +50,103 @@ export const NAV_LINKS: NavLink[] = [
 export const SECTION_COPY: SectionCopy = {
   projects: {
     eyebrow: "Portfolio",
-    title: "Selected projects",
+    title: "Selected work",
     description:
-      "Web apps, design systems, and IT projects. Filter by category or search by name and technology.",
+      "A look at my recent graphic design work.",
   },
   skills: {
     eyebrow: "Creative toolbox",
-    title: "Skills & superpowers",
+    title: "Skills & tools",
     description:
-      "A playful mix of code, design, systems, and people skills — the tools I use to turn ideas into real things.",
+      "The design tools and creative skills I use to bring ideas to life across print, digital, and motion.",
   },
   experience: {
     eyebrow: "My journey",
     title: "Experience & education",
     description:
-      "The chapters, roles, and lessons that shaped how I build, learn, and collaborate.",
+      "The roles, training, and lessons that shaped how I design, think, and collaborate.",
   },
   contact: {
     eyebrow: "Contact",
-    title: "Let's build something together",
+    title: "Let's create something together",
     description:
-      "I'm open to freelance work and full-time roles across frontend, design, and IT. Have a project in mind or just want to say hi? Drop me a line.",
+      "I'm open to graphic design roles and freelance projects. Have a brand, campaign, or idea in mind? Let's talk.",
   },
 };
 
 export const PROJECT_FILTERS: readonly ProjectFilter[] = [
   "All",
-  "Web Dev",
-  "Design & Media",
-  "IT & Systems",
+  "Branding",
+  "Print Design",
 ];
 
 export const PROJECTS_DATA: Project[] = [
   {
-    id: "enterprise-web-application",
-    title: "Enterprise Web Application (Laravel & Angular)",
-    summary:
-      "A full-stack enterprise management app built with Angular and Laravel, backed by MySQL.",
+    id: "car-design",
+    title: "Car Design (SketchUp)",
+    summary: "A car design modeled and rendered in SketchUp.",
     description:
-      "An enterprise web application developed to practice full-stack architecture and clean separation between client and server. The Angular frontend handles routing, forms, and role-based views, while the Laravel API provides authentication, validation, and database access through Eloquent. The project strengthened my understanding of REST-style APIs, relational data modeling, and deployment workflows.",
-    image: publicAsset("projects/project-1.jpg"),
-    category: "Web Dev",
-    tags: ["Angular", "Laravel", "PHP", "MySQL", "HTML", "CSS"],
+      "A car design project created in SketchUp, showcasing 3D modeling and visual presentation.",
+    image: publicAsset("projects/car-design.png"),
+    category: "Branding",
+    tags: ["SketchUp", "3D Modeling", "Car Design"],
     year: 2025,
     featured: true,
-    repoUrl: "https://github.com/REAKSMEY-007",
+    downloadUrl: publicAsset("projects/car-design-sketchup.pdf"),
     highlights: [
-      "Built a typed Angular frontend with reusable components and routing.",
-      "Developed a Laravel REST API with authentication and validation.",
-      "Designed a normalized MySQL schema for users, records, and reports.",
-      "Connected the full stack with environment-based API configuration.",
+      "Modeled and rendered in SketchUp.",
+      "Presented as a clean visual design piece.",
     ],
   },
   {
-    id: "vmware-network-virtualization-lab",
-    title: "VMware Network Virtualization Lab",
-    summary:
-      "A SETEC Institute academic project building and testing a virtual network with VMware Workstation.",
+    id: "vivo-booth",
+    title: "VIVO Booth Design",
+    summary: "Exhibition booth design concept for VIVO.",
     description:
-      "A hands-on virtualization lab created for my SETEC Institute coursework. I configured multiple Windows virtual machines inside VMware Workstation, set up host-only and NAT network segments, and tested communication, file sharing, and basic troubleshooting between hosts. The lab serves as a safe environment for practicing system administration and network configuration without physical hardware.",
-    image: publicAsset("projects/project-2.jpg"),
-    category: "IT & Systems",
-    tags: [
-      "VMware Workstation",
-      "Windows OS",
-      "Network Configuration",
-      "Virtualization",
-    ],
+      "A booth design created for VIVO, focusing on brand visibility, layout, and presentation.",
+    image: publicAsset("projects/VIVO-booth.png"),
+    category: "Print Design",
+    tags: ["Booth Design", "Branding", "Layout"],
     year: 2025,
     featured: true,
     highlights: [
-      "Deployed and configured multiple Windows virtual machines.",
-      "Set up host-only and NAT networking for isolated testing.",
-      "Verified connectivity, file sharing, and shared folders between VMs.",
-      "Documented the setup as a repeatable academic lab exercise.",
+      "Designed an eye-catching booth layout for brand promotion.",
+      "Balanced visuals and space for clear product presentation.",
     ],
   },
   {
-    id: "brand-identity-multimedia-campaign",
-    title: "Brand Identity & Multimedia Campaign",
-    summary:
-      "A multimedia brand package combining identity design, print layouts, and social video assets.",
+    id: "booth-design-01",
+    title: "Booth Design 01",
+    summary: "Exhibition booth design concept.",
     description:
-      "A creative project informed by SETEC Institute coursework and my social media management work. The campaign includes a visual identity, print-ready layouts, and short-form motion assets designed for Facebook and other digital channels. I worked across Adobe Illustrator, InDesign, Premiere Pro, After Effects, and Animate to keep the brand consistent from static posts to animated content.",
-    image: publicAsset("projects/project-3.jpg"),
-    category: "Design & Media",
-    tags: [
-      "Photoshop",
-      "Illustrator",
-      "InDesign",
-      "Premiere Pro",
-      "After Effects",
-      "Animate",
-    ],
+      "An exhibition booth design showcasing structure, branding, and visual layout.",
+    image: publicAsset("projects/Booth-01.jpg"),
+    category: "Print Design",
+    tags: ["Booth Design", "Exhibition", "Branding"],
     year: 2025,
-    featured: true,
     highlights: [
-      "Developed a cohesive brand identity and reusable social templates.",
-      "Created print layouts with InDesign for campaign collateral.",
-      "Edited short-form promotional videos in Premiere Pro.",
-      "Animated logo and post assets with After Effects and Animate.",
+      "Created a clean booth concept with strong brand presence.",
+      "Planned layout for visibility and visitor flow.",
     ],
   },
   {
-    id: "nodejs-custom-tech-project",
-    title: "Node.js & JavaScript Custom Tech Project",
-    summary:
-      "A self-directed Node.js project exploring server-side JavaScript, routing, and dynamic pages.",
+    id: "booth-design-02",
+    title: "Booth Design 02",
+    summary: "Exhibition booth design concept.",
     description:
-      "A custom tech project built to strengthen my backend fundamentals with Node.js and vanilla JavaScript. It includes a small HTTP server, modular route handling, static file serving, and dynamically rendered HTML pages. I used the project to practice asynchronous JavaScript, error handling, and project structure while self-learning through documentation and YouTube tutorials.",
-    image: publicAsset("projects/project-4.jpg"),
-    category: "Web Dev",
-    tags: ["Node.js", "JavaScript", "HTML", "CSS"],
-    year: 2024,
-    repoUrl: "https://github.com/REAKSMEY-007",
+      "An exhibition booth design focused on visual impact and practical display layout.",
+    image: publicAsset("projects/Booth-02.jpg"),
+    category: "Print Design",
+    tags: ["Booth Design", "Exhibition", "Layout"],
+    year: 2025,
     highlights: [
-      "Built a modular Node.js server with route handling.",
-      "Served static assets and dynamically rendered HTML pages.",
-      "Practiced async JavaScript, error handling, and clean folder structure.",
-      "Documented setup steps and learning notes for future reference.",
+      "Designed a visually engaging exhibition booth concept.",
+      "Focused on clear branding and display structure.",
     ],
   },
 ];
 
 export const SKILLS_DATA: SkillCategory[] = [
-  {
-    id: "web-dev",
-    title: "Web Dev",
-    icon: "web",
-    description: "Frontend, backend, and database fundamentals.",
-    skills: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Angular",
-      "Node.js",
-      "PHP",
-      "Laravel",
-    ],
-  },
   {
     id: "adobe-suite",
     title: "Adobe Creative Suite",
@@ -204,26 +162,28 @@ export const SKILLS_DATA: SkillCategory[] = [
     ],
   },
   {
-    id: "it-systems",
-    title: "IT / Infrastructure",
-    icon: "systems",
-    description: "Virtualization, hardware, and Windows environments.",
+    id: "digital-media",
+    title: "Digital & Social Media",
+    icon: "web",
+    description: "Content designed for screens and social platforms.",
     skills: [
-      "VMware Workstation",
-      "Network configuration & virtualization",
-      "Computer hardware troubleshooting",
-      "Windows operating systems",
+      "Social Media Design",
+      "Content Creation",
+      "Poster & Banner Design",
+      "Photo Editing",
+      "Motion Graphics",
+      "Basic Video Editing",
     ],
   },
   {
     id: "soft-skills",
     title: "Soft Skills",
     icon: "soft",
-    description: "Communication and habits for collaborative work.",
+    description: "Habits and people skills that support great design work.",
     skills: [
+      "Creativity",
       "Communication skills",
       "Time management",
-      "Adaptability & flexibility",
       "Collaboration & teamwork",
     ],
   },
@@ -289,11 +249,8 @@ export const LANGUAGES_DATA: Language[] = [
 ];
 
 export const HOBBIES_DATA: Hobby[] = [
-  { name: "Reading IT information online", icon: "book" },
-  { name: "Learning new Artificial Intelligence", icon: "sparkles" },
-  { name: "Building Custom Tech Projects", icon: "cpu" },
-  {
-    name: "Self-Learning Tech Solutions via YouTube Tutorials",
-    icon: "play",
-  },
+  { name: "Exploring design trends & inspiration", icon: "sparkles" },
+  { name: "Photography & visual storytelling", icon: "play" },
+  { name: "Learning new creative tools", icon: "cpu" },
+  { name: "Reading about branding & art", icon: "book" },
 ];
