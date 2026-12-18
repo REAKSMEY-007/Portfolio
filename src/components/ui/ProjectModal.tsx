@@ -124,6 +124,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 src={project.videoUrl}
                 poster={project.image}
                 controls
+                playsInline
                 preload="metadata"
                 className="h-full w-full bg-black object-contain"
               />
