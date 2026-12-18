@@ -707,13 +707,15 @@ export const SKILLS_DATA: SkillCategory[] = [
     id: "soft-skills",
     title: "Soft Skills",
     icon: "soft",
-    description: "Habits and people skills that support great design work.",
+    description:
+      "Habits, people skills, and user-focused thinking that support great design work.",
     skills: [
       "Communication",
       "Time Management",
       "Adaptability & Flexibility",
       "Collaboration & Teamwork",
       "Problem Solving",
+      "UX Design",
     ],
   },
 ];

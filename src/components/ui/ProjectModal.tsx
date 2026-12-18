@@ -128,10 +128,16 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 preload="metadata"
                 className="h-full w-full bg-black object-contain"
               />
-              <span className="pointer-events-none absolute bottom-24 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/60 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
+              <a
+                href={project.videoUrl ?? undefined}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`See full video of ${project.title}`}
+                className="absolute bottom-24 left-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/70 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md transition hover:bg-slate-950/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
                 <Play className="h-3.5 w-3.5 fill-current" />
-                Motion preview
-              </span>
+                See full video
+              </a>
             </>
           ) : imageFailed ? (
             <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-slate-900 via-indigo-950/40 to-slate-900 text-slate-400">

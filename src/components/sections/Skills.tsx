@@ -6,6 +6,7 @@ import {
   Layout,
   MessageCircle,
   Monitor,
+  MousePointerClick,
   Palette,
   PenTool,
   Puzzle,
@@ -162,6 +163,9 @@ const SKILL_ICONS: Record<string, ReactNode> = {
   "Problem Solving": (
     <Puzzle aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-emerald-500 dark:text-emerald-300" />
   ),
+  "UX Design": (
+    <MousePointerClick aria-hidden="true" style={{ width: ICON_SIZE, height: ICON_SIZE }} className="text-indigo-500 dark:text-indigo-300" />
+  ),
 };
 
 const SKILL_GLOWS: Record<string, string> = {
@@ -191,13 +195,14 @@ const SKILL_GLOWS: Record<string, string> = {
   "Adaptability & Flexibility": "hover:border-fuchsia-400/40 hover:shadow-fuchsia-500/20",
   "Collaboration & Teamwork": "hover:border-fuchsia-400/40 hover:shadow-fuchsia-500/20",
   "Problem Solving": "hover:border-emerald-400/40 hover:shadow-emerald-500/20",
+  "UX Design": "hover:border-indigo-400/40 hover:shadow-indigo-500/20",
 };
 
 const SKILL_LEVELS: Record<string, string> = {
   "Logo Design": "Brand", "Brand Identity": "Brand", Typography: "Brand", "Color Theory": "Brand", "Layout Design": "Brand", "Visual Storytelling": "Brand",
   Photoshop: "Adobe", Illustrator: "Adobe", InDesign: "Adobe", "Premiere Pro": "Adobe", "After Effects": "Adobe", Animate: "Adobe", SketchUp: "3D", "Blender (3D)": "3D", Photography: "Creative",
   "Social Media Design": "Digital", "Content Creation": "Digital", "Poster & Banner Design": "Digital", "Photo Editing": "Digital", "Motion Graphics": "Digital", "Basic Video Editing": "Digital",
-  Communication: "Soft", "Time Management": "Soft", "Adaptability & Flexibility": "Soft", "Collaboration & Teamwork": "Soft", "Problem Solving": "Soft",
+  Communication: "Soft", "Time Management": "Soft", "Adaptability & Flexibility": "Soft", "Collaboration & Teamwork": "Soft", "Problem Solving": "Soft", "UX Design": "UX",
 };
 
 const SKILL_ICON_GLOWS: Record<string, string> = {
@@ -227,6 +232,7 @@ const SKILL_ICON_GLOWS: Record<string, string> = {
   "Adaptability & Flexibility": "bg-fuchsia-500/25",
   "Collaboration & Teamwork": "bg-fuchsia-500/25",
   "Problem Solving": "bg-emerald-500/25",
+  "UX Design": "bg-indigo-500/25",
 };
 
 const SKILL_GRIDS: Record<string, string> = {
