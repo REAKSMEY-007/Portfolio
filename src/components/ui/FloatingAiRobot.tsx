@@ -123,14 +123,24 @@ const getDockBounds = (viewportWidth: number) => {
 };
 
 const getViewportBounds = (viewportWidth: number, viewportHeight: number) => {
-  const padX = 64;
-  const padY = 76;
+  const isPhone = viewportWidth < 640;
+  const padX = isPhone ? 54 : 64;
+  const padY = isPhone ? 68 : 76;
 
   return {
     minX: padX,
     maxX: Math.max(padX, viewportWidth - padX),
     minY: padY,
     maxY: Math.max(padY, viewportHeight - padY),
+  };
+};
+
+const getRobotHalfSize = (viewportWidth: number) => {
+  const isPhone = viewportWidth < 640;
+
+  return {
+    halfW: isPhone ? 54 : 72,
+    halfH: isPhone ? 58 : 78,
   };
 };
 
@@ -239,8 +249,8 @@ export default function FloatingAiRobot() {
       const viewportH = window.innerHeight;
       const pad = 16;
       const gap = 16;
-      const robotHalfW = 72;
-      const robotHalfH = 78;
+      const { halfW: robotHalfW, halfH: robotHalfH } =
+        getRobotHalfSize(viewportW);
       const menuW = node.offsetWidth;
       const menuH = node.offsetHeight;
       const maxLeft = Math.max(pad, viewportW - menuW - pad);
@@ -613,7 +623,7 @@ export default function FloatingAiRobot() {
         ref={rootRef}
         className="pointer-events-none fixed left-0 top-0 z-50 h-0 w-0 will-change-transform"
       >
-        <div className="absolute left-0 top-0 h-[160px] w-[160px] -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute left-0 top-0 h-[124px] w-[124px] -translate-x-1/2 -translate-y-1/2 sm:h-[160px] sm:w-[160px]">
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
             <div
               ref={tiltRef}
@@ -643,9 +653,9 @@ export default function FloatingAiRobot() {
               >
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-coral/15 via-cobalt/15 to-lime/15 blur-2xl"
+                  className="pointer-events-none absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-coral/15 via-cobalt/15 to-lime/15 blur-2xl sm:h-28 sm:w-28"
                 />
-                <span className="animate-bob block origin-center scale-[0.66]">
+                <span className="animate-bob block origin-center scale-[0.5] sm:scale-[0.66]">
                   <RobotAvatar
                     expression={expression}
                     isBlinking={isBlinking}

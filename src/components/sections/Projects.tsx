@@ -90,7 +90,11 @@ export default function Projects() {
           direction="up"
           className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
         >
-          <div className="design-panel inline-flex w-fit flex-wrap gap-1.5 rounded-2xl p-1.5 backdrop-blur-xl">
+          <div
+            className="design-panel -mx-2 flex gap-1.5 overflow-x-auto rounded-2xl p-1.5 backdrop-blur-xl sm:mx-0 sm:w-fit sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden"
+            role="group"
+            aria-label="Filter projects by category"
+          >
             {PROJECT_FILTERS.map((category) => {
               const isActive = category === activeCategory;
 
@@ -101,7 +105,7 @@ export default function Projects() {
                   onClick={() => setActiveCategory(category)}
                   aria-pressed={isActive}
                   className={cn(
-                    "rounded-xl px-3.5 py-2 text-xs font-semibold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 sm:text-sm",
+                    "shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs font-semibold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 sm:text-sm",
                     isActive
                       ? "border-2 border-ink bg-lime font-black text-ink shadow-[2px_2px_0_rgba(23,19,15,0.18)] dark:border-paper/20 dark:text-ink"
                       : "text-slate-600 hover:bg-coral/10 hover:text-coral dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-lime",
@@ -128,7 +132,7 @@ export default function Projects() {
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-white/10 dark:hover:text-slate-200"
+                className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-white/10 dark:hover:text-slate-200"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -168,21 +172,27 @@ export default function Projects() {
         {totalPages > 1 && (
           <nav
             aria-label="Project pagination"
-            className="mt-10 flex flex-col items-center gap-4"
+            className="mt-10 flex w-full flex-col items-center gap-3"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+            <p className="hidden text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 sm:block">
               Page {safePage} of {totalPages}
             </p>
-            <div className="design-panel flex flex-wrap items-center justify-center gap-2 rounded-2xl p-2 backdrop-blur-xl">
+            <div className="design-panel flex w-full items-center justify-between gap-2 rounded-2xl p-2 backdrop-blur-xl sm:w-auto sm:justify-center">
               <button
                 type="button"
                 onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
                 disabled={safePage === 1}
-                className="inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-coral/10 hover:text-coral disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-lime"
+                aria-label="Previous page"
+                className="inline-flex min-h-11 items-center gap-1 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-coral/10 hover:text-coral disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-lime sm:px-3"
               >
                 <ChevronLeft className="h-4 w-4" />
-                Previous
+                <span className="sm:hidden">Prev</span>
+                <span className="hidden sm:inline">Previous</span>
               </button>
+
+              <span className="px-2 text-center text-xs font-bold text-slate-600 dark:text-slate-300 sm:hidden">
+                {safePage} / {totalPages}
+              </span>
 
               {Array.from({ length: totalPages }, (_, index) => index + 1).map(
                 (page) => (
@@ -192,7 +202,7 @@ export default function Projects() {
                     onClick={() => setCurrentPage(page)}
                     aria-current={page === safePage ? "page" : undefined}
                     className={cn(
-                      "inline-flex h-9 w-9 items-center justify-center rounded-xl text-xs font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral",
+                      "hidden h-9 w-9 items-center justify-center rounded-xl text-xs font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral sm:inline-flex",
                       page === safePage
                         ? "border-2 border-ink bg-lime text-ink shadow-[2px_2px_0_rgba(23,19,15,0.18)] dark:border-paper/20"
                         : "text-slate-600 hover:bg-coral/10 hover:text-coral dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-lime",
@@ -209,9 +219,11 @@ export default function Projects() {
                   setCurrentPage((page) => Math.min(totalPages, page + 1))
                 }
                 disabled={safePage === totalPages}
-                className="inline-flex items-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-coral/10 hover:text-coral disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-lime"
+                aria-label="Next page"
+                className="inline-flex min-h-11 items-center gap-1 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-coral/10 hover:text-coral disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-lime sm:px-3"
               >
-                Next
+                <span className="sm:hidden">Next</span>
+                <span className="hidden sm:inline">Next</span>
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>

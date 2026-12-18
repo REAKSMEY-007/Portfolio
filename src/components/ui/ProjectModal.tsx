@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -88,17 +89,17 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   if (!project) return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
       aria-describedby="project-modal-description"
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-4 pt-20 backdrop-blur-md sm:pt-4"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[2rem] border border-slate-200/80 bg-white/90 shadow-2xl shadow-black/40 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/90"
+        className="relative max-h-[calc(100dvh-6rem)] w-full max-w-3xl overflow-y-auto rounded-[2rem] border border-slate-200/80 bg-white/90 shadow-2xl shadow-black/40 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/90 sm:max-h-[90vh]"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
@@ -160,28 +161,23 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           )}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
 
-          <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4 sm:gap-3">
+          <div className="absolute inset-x-3 top-3 z-20 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4 sm:gap-3">
             <span className="max-w-[45%] truncate rounded-full border border-white/20 bg-slate-950/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">
               {project.category}
             </span>
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="pointer-events-auto flex shrink-0 items-center gap-2">
               <button
                 type="button"
-                onClick={onClose}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onClose();
+                }}
                 autoFocus
                 aria-label="Back to projects"
                 className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/50 px-3 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-slate-950/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back
-              </button>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close project details"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-slate-950/50 text-white backdrop-blur-md transition hover:bg-slate-950/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <X className="h-4 w-4" />
               </button>
             </div>
           </div>
@@ -285,7 +281,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
       {lightboxOpen && !imageFailed && !isPdf && !isVideo && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/90 p-4"
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/90 p-4"
           onClick={() => setLightboxOpen(false)}
           role="dialog"
           aria-modal="true"
@@ -307,6 +303,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           />
         </div>
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }
