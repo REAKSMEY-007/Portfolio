@@ -722,18 +722,26 @@ export const SKILLS_DATA: SkillCategory[] = [
 
 export const EXPERIENCE_DATA: Experience[] = [
   {
-    id: "facebook-management",
-    role: "Facebook Management",
+    id: "digital-community",
+    role: "Digital Community",
     organization: "MSA Marketing Solution Asia Ltd",
     period: "Mar 2025 — Present",
     location: "Phnom Penh, Cambodia",
-    description: "Manage the company's Facebook page and post content.",
+    description:
+      "Supported digital marketing and community engagement across multiple social media platforms.",
     highlights: [
-      "Manage the company's Facebook page and publish content.",
-      "Respond to customer messages.",
-      "Prepare weekly, monthly, 3-month, 6-month and yearly reports.",
+      "Worked with the digital marketing team on social media management across Facebook, Instagram, TikTok, and YouTube.",
+      "Handled community engagement by responding to direct messages and comments, ensuring timely and professional interactions.",
+      "Produced monthly performance reports covering engagement metrics, audience insights, and content performance analysis.",
+      "Created competitor analysis reports to understand market trends, identify opportunities, and develop strategies for improving digital presence.",
     ],
-    tags: ["Social Media", "Content Management", "Facebook", "Communication"],
+    tags: [
+      "Digital Marketing",
+      "Community Engagement",
+      "Social Media",
+      "Performance Reporting",
+      "Competitor Analysis",
+    ],
   },
   {
     id: "restaurant-service",
